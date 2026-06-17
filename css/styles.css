@@ -1,0 +1,115 @@
+/* =====================================================
+   FINTECH — Dashboard Financeiro
+   Arquivo: css/styles.css
+   Autor: Diogo Paiva de Faria Ricci
+   Descrição: Estilos customizados complementares ao Tailwind CSS
+   ===================================================== */
+
+/* ---------- Reset e base ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- Sidebar ---------- */
+aside {
+  /* Garante que a sidebar ocupe a altura total da tela */
+  height: 100vh;
+}
+
+/* Link ativo no menu */
+.nav-link.active {
+  color: #ffffff;
+}
+
+/* ---------- Cards de resumo ---------- */
+.summary-card {
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.summary-card:hover {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+/* ---------- Lista de gastos ---------- */
+.expense-row {
+  transition: background-color 0.15s ease;
+  border-radius: 10px;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+.expense-row:hover {
+  background-color: #f8fafc;
+}
+
+/* Bolinha colorida da categoria */
+.category-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ---------- Botão principal ---------- */
+.btn-primary {
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn-primary:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+/* ---------- Menu mobile ---------- */
+#mobile-menu a {
+  border-radius: 8px;
+  padding: 6px 4px;
+  transition: background-color 0.15s ease;
+}
+
+#mobile-menu a:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+/* ---------- Responsividade adicional ---------- */
+@media (max-width: 640px) {
+  /* Fonte dos valores um pouco menor em telas muito pequenas */
+  .summary-card p:last-child {
+    font-size: 1.6rem;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+}
+
+/* ---------- Redução de movimento (acessibilidade) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .summary-card,
+  .expense-row,
+  .btn-primary {
+    transition: none;
+    transform: none;
+  }
+}
